@@ -1,4 +1,4 @@
-import { Users, Luggage, Fuel, Star, ArrowRight } from 'lucide-react'
+import { Users, Luggage, Fuel, Star, ArrowRight, Clock } from 'lucide-react'
 import { useTilt } from '../hooks/useTilt'
 import { useMagnetic } from '../hooks/useMagnetic'
 
@@ -7,6 +7,7 @@ import bharatBenzImg from '../assets/hyva_tipper_1.jpg'
 import bus1Img from '../assets/bus_1.jpg'
 import krainImg from '../assets/krain_1.jpg'
 import tataPrimaImg from '../assets/tata-prima-1.jpg'
+import carImg from '../assets/car_1.jpg' // Added the car image
 
 const FleetCard = ({ v, i, onBookNow }) => {
   const ref = useTilt(6)
@@ -41,10 +42,14 @@ const FleetCard = ({ v, i, onBookNow }) => {
           ))}
         </div>
 
+        {/* Pricing Section for standard cards */}
         <div className="flex items-center justify-between pt-3 border-t border-stone-300">
-          <div>
+          <div className="flex flex-col">
             <span className="text-lg font-bold text-petrol-600">{v.price}</span>
-            <span className="text-xs text-charcoal-500 ml-1">{v.isHourly ? '/hour' : '/km'}</span>
+            <span className="text-xs text-charcoal-500">{v.priceLabel}</span>
+            {v.secondaryPrice && (
+              <span className="text-sm font-bold text-terra-500 mt-1">{v.secondaryPrice} <span className="text-xs text-charcoal-500 font-normal">{v.secondaryLabel}</span></span>
+            )}
           </div>
           <button ref={btnRef} onClick={onBookNow}
             className="text-terra-500 hover:text-terra-600 text-sm font-semibold flex items-center gap-1 group/btn">
@@ -66,7 +71,7 @@ const Fleet = ({ onBookNow }) => {
       fuel: 'Diesel', 
       rating: 4.9, 
       price: '₹100',
-      isHourly: false,
+      priceLabel: 'per km',
       features: ['GPS Tracking', 'Loading Ramp', 'Weather Cover', 'Insured'], 
       color: 'from-terra-500 to-terra-700', 
       featured: true 
@@ -79,7 +84,7 @@ const Fleet = ({ onBookNow }) => {
       fuel: 'Diesel', 
       rating: 4.9, 
       price: '₹100', 
-      isHourly: false,
+      priceLabel: 'per km',
       features: ['AC', 'WiFi', 'USB Charging', 'Entertainment'], 
       color: 'from-petrol-500 to-petrol-700' 
     },
@@ -91,7 +96,7 @@ const Fleet = ({ onBookNow }) => {
       fuel: 'Petrol', 
       rating: 4.7, 
       price: '₹1500', 
-      isHourly: true,
+      priceLabel: 'per hour',
       features: ['AC', 'Comfort Seats', 'Music System', 'First Aid'], 
       color: 'from-petrol-400 to-petrol-600' 
     },
@@ -103,9 +108,23 @@ const Fleet = ({ onBookNow }) => {
       fuel: 'Diesel', 
       rating: 4.9, 
       price: '₹100', 
-      isHourly: false,
+      priceLabel: 'per km',
       features: ['Heavy Duty', 'Hydraulic', 'GPS', 'Insured'], 
       color: 'from-terra-400 to-terra-600' 
+    },
+    { 
+      name: 'Premium Car',           
+      image: carImg,  
+      capacity: '5 Seats', 
+      luggage: 'Small', 
+      fuel: 'Petrol/Diesel', 
+      rating: 4.8, 
+      price: '₹200', 
+      priceLabel: 'per hour',
+      secondaryPrice: '₹1700',
+      secondaryLabel: 'per day',
+      features: ['AC', 'Music System', 'GPS', 'Airbags'], 
+      color: 'from-petrol-600 to-petrol-800' 
     },
   ]
 
@@ -122,7 +141,7 @@ const Fleet = ({ onBookNow }) => {
             Choose Your <span className="text-petrol-600">Vehicle</span>
           </h2>
           <p className="text-charcoal-500 max-w-2xl mx-auto">
-            Modern, well-maintained dumpers, buses, Krain vans, and heavy-duty trucks.
+            Modern, well-maintained dumpers, buses, Krain vans, cars, and heavy-duty trucks.
           </p>
         </div>
 
@@ -166,11 +185,10 @@ const Fleet = ({ onBookNow }) => {
                   ))}
                 </div>
 
-                {/* Pricing Section */}
                 <div className="flex items-center justify-between pt-4 border-t border-ivory-100/15">
                   <div>
                     <p className="text-2xl font-bold text-terra-400">{featured.price}</p>
-                    <p className="text-xs text-ivory-200/60">per km</p>
+                    <p className="text-xs text-ivory-200/60">{featured.priceLabel}</p>
                   </div>
                   <button ref={featuredBtn} onClick={onBookNow} className="btn-accent text-sm group/btn">
                     Book Now

@@ -752,3 +752,29 @@ h6 {
     animation: none;
   }
 }
+/* ============================================================
+   INFINITE MARQUEE
+   ============================================================ */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-33.333%); } 
+}
+
+.animate-marquee {
+  /* 40s is the duration. Increase this to slow it down */
+  animation: marquee 40s linear infinite;
+}
+
+/* Pause animation when the parent is hovered */
+.group:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+/* Hide scrollbar but keep scrolling functionality */
+.scrollbar-hide::-webkit-scrollbar {
+    display: none;
+}
+.scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
