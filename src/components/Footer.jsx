@@ -37,9 +37,9 @@ const Footer = () => {
                 <Phone className="w-4 h-4 text-terra-400" />
                 <span className="font-semibold">9270425062</span>
               </a>
-              <a href="mailto:aditterkar2009@gmail.com" className="flex items-center gap-2 hover:text-terra-300 transition-colors">
+              <a href="mailto:aditrkar2009@gmail.com" className="flex items-center gap-2 hover:text-terra-300 transition-colors">
                 <Mail className="w-4 h-4 text-terra-400" />
-                <span className="font-semibold">aditterkar2009@gmail.com</span>
+                <span className="font-semibold">aditrkar2009@gmail.com</span>
               </a>
               <div className="flex items-center gap-2">
                 <MapPin className="w-4 h-4 text-terra-400" />
